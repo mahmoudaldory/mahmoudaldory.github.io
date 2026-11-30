@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -40,7 +41,6 @@ header p {
     margin: 7px 0;
 }
 
-
 /* القائمة الرئيسية */
 
 .menu {
@@ -72,7 +72,6 @@ header p {
     transform: translateY(-3px);
 }
 
-
 /* الفوتر */
 
 footer {
@@ -82,7 +81,6 @@ footer {
     line-height: 2;
     font-weight: bold;
 }
-
 
 /* صفحة قاموس الكلمات */
 
@@ -95,7 +93,6 @@ footer {
     font-size: 22px;
     margin-bottom: 20px;
 }
-
 
 /* زر العودة للرئيسية */
 
@@ -112,7 +109,6 @@ footer {
     width: 100%;
 }
 
-
 /* البحث */
 
 #searchWord {
@@ -125,7 +121,6 @@ footer {
     text-align: right;
 }
 
-
 /* بطاقات الكلمات */
 
 #wordsList {
@@ -136,7 +131,6 @@ footer {
     margin-top: 15px;
     direction: ltr;
 }
-
 
 /* صفحة اختبر نفسك */
 
@@ -149,7 +143,6 @@ footer {
     font-size: 24px;
     margin-bottom: 25px;
 }
-
 
 /* أزرار المستويات */
 
@@ -171,7 +164,6 @@ footer {
     cursor: not-allowed;
 }
 
-
 /* زر العودة من الاختبار */
 
 #quizBackBtn {
@@ -185,7 +177,6 @@ footer {
     font-size: 16px;
     cursor: pointer;
 }
-
 
 /* منطقة الأسئلة */
 
@@ -205,7 +196,6 @@ footer {
     margin: 25px 0;
     direction: ltr;
 }
-
 
 /* اختيارات الإجابة */
 
@@ -227,7 +217,6 @@ footer {
     opacity: 1;
 }
 
-
 /* نتيجة الإجابة */
 
 #feedback {
@@ -235,7 +224,6 @@ footer {
     font-weight: bold;
     margin-top: 20px;
 }
-
 
 /* السؤال التالي */
 
@@ -249,7 +237,6 @@ footer {
     font-size: 17px;
     cursor: pointer;
 }
-
 
 /* أزرار النطق في الاختبار */
 
@@ -282,6 +269,81 @@ footer {
     transform: scale(1.12);
 }
 
+/* صفحة مراجعة الكلمات */
+
+#review {
+    text-align: center;
+}
+
+#review h2 {
+    color: #173b63;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+#reviewQuestionArea {
+    margin-top: 25px;
+    text-align: center;
+}
+
+#reviewQuestionNumber {
+    color: #173b63;
+    font-size: 18px;
+}
+
+#reviewQuestionWord {
+    color: #173b63;
+    font-size: 28px;
+    margin: 25px 0;
+}
+
+#reviewAnswer {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #dce5ef;
+    border-radius: 12px;
+    font-size: 18px;
+    margin: 10px 0 15px;
+    text-align: center;
+    direction: ltr;
+}
+
+#checkReviewBtn,
+#nextReviewBtn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #173b63;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+#reviewFeedback {
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+#reviewSoundArea {
+    margin: 15px 0;
+    direction: ltr;
+}
+
+#reviewBackBtn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #dce5ef;
+    color: #173b63;
+    font-size: 16px;
+    cursor: pointer;
+}
 
 /* تحسين العرض على الموبايل */
 
@@ -300,7 +362,9 @@ footer {
         font-size: 23px;
     }
 }
+
 /* زر الرجوع لأعلى */
+
 #scrollTopBtn {
     display: none;
     position: fixed;
@@ -320,4 +384,186 @@ footer {
 
 #scrollTopBtn:hover {
     background: #24588d;
+}
+
+/* صفحة مستوى التقدم */
+
+#progress {
+    text-align: center;
+}
+
+#progress h2 {
+    color: #173b63;
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+.progress-card {
+    background: #f1f5fa;
+    border: 1px solid #dce5ef;
+    border-radius: 15px;
+    padding: 18px;
+    margin: 15px 0;
+    text-align: right;
+}
+
+.progress-card h3 {
+    color: #173b63;
+    margin-bottom: 12px;
+}
+
+.progress-card p {
+    color: #34495e;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 15px;
+    background: #dce5ef;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #2673b8;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#progressBackBtn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #173b63;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* صفحة تصريفات الأفعال */
+
+#verbs {
+    text-align: center;
+}
+
+#verbs h2 {
+    color: #173b63;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+#verbsBackBtn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 12px;
+    background: #173b63;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#verbSearch {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #dce5ef;
+    border-radius: 12px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+#verbsList {
+    text-align: right;
+}
+
+.verb-card {
+    background: #f1f5fa;
+    border: 1px solid #dce5ef;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.verb-card h3 {
+    color: #173b63;
+    font-size: 23px;
+    direction: ltr;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.verb-card p {
+    color: #34495e;
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.verb-card .soundBtn {
+    margin: 4px;
+}
+
+.verb-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.verb-card th,
+.verb-card td {
+    border: 1px solid #dce5ef;
+    padding: 9px 4px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.verb-card th {
+    background: #173b63;
+    color: white;
+}
+
+.verb-card td {
+    color: #173b63;
+    direction: ltr;
+}
+
+.verb-card tr:nth-child(even) {
+    background: #f1f5fa;
+}
+
+.verb-card table .soundBtn {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+    margin: 2px;
+}
+
+@media (max-width: 400px) {
+    .verb-card {
+        padding: 10px;
+    }
+
+    .verb-card th,
+    .verb-card td {
+        padding: 7px 2px;
+        font-size: 12px;
+    }
+
+    .verb-card table .soundBtn {
+        width: 27px;
+        height: 27px;
+        font-size: 13px;
+    }
 }

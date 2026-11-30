@@ -1,12 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Deutsch Lernen</title>
-
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
 </head>
@@ -23,76 +22,99 @@
 
         <main>
 
-            <!-- قاموس الكلمات -->
             <section id="dictionary" style="display: none;">
-
                 <h2>📚 قاموس الكلمات الألمانية</h2>
-
                 <button id="backBtn">العودة للرئيسية</button>
-
-                <input
-                    type="text"
-                    id="searchWord"
-                    placeholder="ابحث عن كلمة ألمانية أو عربية..."
-                >
-
+                <input type="text" id="searchWord" placeholder="ابحث عن كلمة ألمانية أو عربية...">
                 <div id="wordsList"></div>
-
             </section>
 
-            <!-- صفحة اختبر نفسك -->
             <section id="quiz" style="display: none;">
-
                 <h2>📝 اختبر نفسك</h2>
-
                 <div id="levels"></div>
 
-                <!-- منطقة الأسئلة -->
                 <div id="questionArea" style="display: none;">
-
                     <h3 id="questionNumber"></h3>
-
                     <h2 id="questionWord"></h2>
-
                     <p>اختر المعنى الصحيح:</p>
-
                     <div id="answers"></div>
-
                     <p id="feedback"></p>
-
-                    <button id="nextQuestionBtn" style="display: none;">
-                        السؤال التالي
-                    </button>
-
+                    <button id="nextQuestionBtn" style="display: none;">السؤال التالي</button>
                 </div>
 
                 <button id="quizBackBtn">العودة للرئيسية</button>
-
             </section>
 
-            <!-- القائمة الرئيسية -->
+            <section id="review" style="display: none;">
+                <h2>🔄 مراجعة الكلمات</h2>
+                <div id="reviewLevels"></div>
+
+                <div id="reviewQuestionArea" style="display: none;">
+                    <h3 id="reviewQuestionNumber"></h3>
+                    <h2 id="reviewQuestionWord"></h2>
+
+                    <input
+                        type="text"
+                        id="reviewAnswer"
+                        placeholder="اكتب الكلمة الألمانية هنا..."
+                        autocomplete="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                    >
+
+                    <button id="checkReviewBtn">تحقق من الإجابة</button>
+                    <p id="reviewFeedback"></p>
+                    <div id="reviewSoundArea" style="display: none;"></div>
+                    <button id="nextReviewBtn" style="display: none;">السؤال التالي</button>
+                </div>
+
+                <button id="reviewBackBtn">العودة للرئيسية</button>
+            </section>
+
+            <section id="progress" style="display: none;">
+                <h2>📊 مستوى التقدم</h2>
+
+                <div class="progress-card">
+                    <h3>🧠 الاختبار</h3>
+                    <p id="quizProgressText"></p>
+                    <div class="progress-track">
+                        <div id="quizProgressBar" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="progress-card">
+                    <h3>🔄 مراجعة الكلمات</h3>
+                    <p id="reviewProgressText"></p>
+                    <div class="progress-track">
+                        <div id="reviewProgressBar" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <button id="progressBackBtn">العودة للرئيسية</button>
+            </section>
+
+            <!-- صفحة تصريفات الأفعال -->
+            <section id="verbs" style="display: none;">
+                <h2>📖 تصريفات الأفعال الألمانية</h2>
+
+                <button id="verbsBackBtn">العودة للرئيسية</button>
+
+                <input
+                    type="text"
+                    id="verbSearch"
+                    placeholder="ابحث عن فعل ألماني أو معناه بالعربي..."
+                    autocomplete="off"
+                >
+
+                <div id="verbsList"></div>
+            </section>
+
             <div class="menu">
-
-                <button id="dictionaryBtn">
-                    📚
-                    <span>قاموس الكلمات</span>
-                </button>
-
-                <button id="quizBtn">
-                    🧠
-                    <span>اختبر نفسك</span>
-                </button>
-
-                <button>
-                    🔄
-                    <span>مراجعة الكلمات</span>
-                </button>
-
-                <button>
-                    📊
-                    <span>مستوى التقدم</span>
-                </button>
-
+                <button id="dictionaryBtn">📚 <span>قاموس الكلمات</span></button>
+                <button id="quizBtn">🧠 <span>اختبر نفسك</span></button>
+                <button id="reviewBtn">🔄 <span>مراجعة الكلمات</span></button>
+                <button id="progressBtn">📊 <span>مستوى التقدم</span></button>
+                <button id="verbsBtn">📖 <span>تصريفات الأفعال</span></button>
             </div>
 
         </main>
@@ -103,8 +125,11 @@
         </footer>
 
     </div>
+
     <button id="scrollTopBtn" title="الرجوع لأعلى">⬆</button>
+
     <script src="words.js"></script>
+    <script src="verbs.js"></script>
     <script src="app.js"></script>
 
     <script>
@@ -112,6 +137,6 @@
             navigator.serviceWorker.register("./service-worker.js");
         }
     </script>
-    
+
 </body>
 </html>
