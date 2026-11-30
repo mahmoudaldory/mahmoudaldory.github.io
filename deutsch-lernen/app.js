@@ -153,14 +153,19 @@ function displayWords(list) {
         info.appendChild(unit);
 
         // قسم أزرار النطق على اليسار
+        // قسم أزرار النطق على اليسار
         const speakBox = document.createElement("div");
         speakBox.style.cssText =
             "display:flex;flex-direction:column;" +
-            "gap:7px;align-items:center;";
+            "gap:9px;align-items:center;";
 
         const normalSpeakBtn = document.createElement("button");
         normalSpeakBtn.textContent = "🔊";
         normalSpeakBtn.title = "نطق عادي";
+        normalSpeakBtn.style.cssText =
+            "width:48px;height:48px;font-size:25px;" +
+            "border-radius:10px;cursor:pointer;";
+
         normalSpeakBtn.onclick = function () {
             speakWord(word.de, 1);
         };
@@ -168,21 +173,24 @@ function displayWords(list) {
         const slowSpeakBtn = document.createElement("button");
         slowSpeakBtn.textContent = "🐢";
         slowSpeakBtn.title = "نطق بطيء";
+        slowSpeakBtn.style.cssText =
+            "width:48px;height:48px;font-size:25px;" +
+            "border-radius:10px;cursor:pointer;";
+
         slowSpeakBtn.onclick = function () {
             speakWord(word.de, 0.4);
         };
 
         speakBox.appendChild(normalSpeakBtn);
         speakBox.appendChild(slowSpeakBtn);
-        
+
         content.appendChild(info);
         content.appendChild(speakBox);
-        
 
         card.appendChild(content);
         wordsList.appendChild(card);
-    });
-}
+        });
+        }
 
 
 // البحث عن كلمة
@@ -981,3 +989,82 @@ window.addEventListener("scroll", function () {
 scrollTopBtn.onclick = function () {
     window.scrollTo(0, 0);
 };
+
+// ===================================
+// التحكم في زر الرجوع الخاص بالموبايل
+// ===================================
+
+history.replaceState({ appHome: true }, "", location.href);
+
+// تسجيل فتح الصفحات الداخلية
+[
+    dictionaryBtn,
+    quizBtn,
+    reviewBtn,
+    progressBtn,
+    verbsBtn
+].forEach(function (btn) {
+    btn.addEventListener("click", function () {
+        history.pushState({ appPage: true }, "", location.href);
+    });
+});
+
+// التعامل مع سهم الرجوع في الموبايل
+window.addEventListener("popstate", function () {
+
+    // الرجوع من القاموس
+    if (dictionary.style.display !== "none") {
+        backBtn.click();
+        return;
+    }
+
+    // الرجوع من تصريف الأفعال
+    if (verbsPage.style.display !== "none") {
+        verbsBackBtn.click();
+        return;
+    }
+
+    // الرجوع من مستوى التقدم
+    if (progress.style.display !== "none") {
+        progressBackBtn.click();
+        return;
+    }
+
+    // الرجوع من الاختبار
+    if (quiz.style.display !== "none") {
+
+        if (questionArea.style.display !== "none") {
+            questionArea.style.display = "none";
+            levelsContainer.style.display = "block";
+
+            currentQuestions = [];
+            currentQuestionIndex = 0;
+            correctAnswers = 0;
+
+            history.pushState({ appPage: true }, "", location.href);
+        } else {
+            quizBackBtn.click();
+        }
+
+        return;
+    }
+
+    // الرجوع من المراجعة
+    if (review.style.display !== "none") {
+
+        if (reviewQuestionArea.style.display !== "none") {
+            reviewQuestionArea.style.display = "none";
+            reviewLevels.style.display = "block";
+
+            reviewQuestions = [];
+            reviewQuestionIndex = 0;
+            reviewCorrectAnswers = 0;
+
+            history.pushState({ appPage: true }, "", location.href);
+        } else {
+            reviewBackBtn.click();
+        }
+
+    }
+
+});
