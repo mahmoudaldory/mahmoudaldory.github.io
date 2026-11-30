@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "deutsch-lernen-v3";
+const CACHE_NAME = "deutsch-lernen-v4";
 
 const FILES_TO_CACHE = [
     "./",
@@ -7,21 +7,26 @@ const FILES_TO_CACHE = [
     "./style.css",
     "./app.js",
     "./words.js",
+    "./verbs.js",
     "./manifest.json",
     "./icons/icon-192.png",
     "./icons/icon-512.png"
 ];
 
-// تثبيت الملفات وحفظها للعمل بدون إنترنت
+// تثبيت الإصدار الجديد
 self.addEventListener("install", function (event) {
     event.waitUntil(
-        caches.open(CACHE_NAME).then(function (cache) {
-            return cache.addAll(FILES_TO_CACHE);
-        })
+        caches.open(CACHE_NAME)
+            .then(function (cache) {
+                return cache.addAll(FILES_TO_CACHE);
+            })
+            .then(function () {
+                return self.skipWaiting();
+            })
     );
 });
 
-// تفعيل النسخة الجديدة
+// تفعيل الإصدار الجديد وحذف الكاش القديم
 self.addEventListener("activate", function (event) {
     event.waitUntil(
         caches.keys().then(function (cacheNames) {
@@ -32,17 +37,33 @@ self.addEventListener("activate", function (event) {
                     }
                 })
             );
+        }).then(function () {
+            return self.clients.claim();
         })
     );
 });
 
-// تحميل الملفات من الذاكرة عند عدم وجود إنترنت
+// تحميل النسخة الأحدث من الملفات
 self.addEventListener("fetch", function (event) {
     if (event.request.method !== "GET") return;
 
+    const url = new URL(event.request.url);
+
+    if (url.origin !== self.location.origin) return;
+
     event.respondWith(
-        caches.match(event.request).then(function (cachedResponse) {
-            return cachedResponse || fetch(event.request);
+        fetch(event.request).then(function (response) {
+            if (response && response.ok) {
+                const copy = response.clone();
+
+                caches.open(CACHE_NAME).then(function (cache) {
+                    cache.put(event.request, copy);
+                });
+            }
+
+            return response;
+        }).catch(function () {
+            return caches.match(event.request);
         })
     );
 });
