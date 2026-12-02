@@ -1,158 +1,153 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
-    <title>أول موقع ليا</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsch Lernen</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
 </head>
 
 <body>
 
-    <header class="site-header" id="top">
-        <h1>موقع محمود</h1>
-        <p>أهلاً بيكم في موقعي الشخصي</p>
-    </header>
+    <div class="app">
 
-    <nav class="menu">
-        <a href="#home">الرئيسية</a>
-        <a href="#about">من أنا</a>
-        <a href="#services">خدماتي</a>
-        <a href="projects.html">أعمالي</a>
-        <a href="#contact">تواصل معنا</a>
-        <button id="theme-button">🌙 الوضع الليلي</button>
-    </nav>
+        <header>
+            <h1>Deutsch Lernen 🇩🇪</h1>
+            <p>مساعد مذاكرة اللغة الألمانية</p>
+            <p>الصف الثالث الثانوي 2026 - 2027</p>
+        </header>
 
-    <div class="card" id="home">
+        <main>
 
-        <h2>أهلاً بيكم في موقعي الأول</h2>
+            <section id="dictionary" style="display: none;">
+                <h2>📚 قاموس الكلمات الألمانية</h2>
+                <button id="backBtn">العودة للرئيسية</button>
+                <input type="text" id="searchWord" placeholder="ابحث عن كلمة ألمانية أو عربية...">
+                <div id="wordsList"></div>
+            </section>
 
-        <section id="about" class="info-section">
-            <h2>من أنا؟</h2>
-            <p>
-                أنا محمود، وبحب البرمجة وتصميم المواقع والألعاب.
-                وبتعلم كل يوم حاجة جديدة علشان أطور مهاراتي.
-            </p>
-        </section>
-        
-        <section id="services" class="services-section">
-            <h2>خدماتي</h2>
+            <section id="quiz" style="display: none;">
+                <h2>📝 اختبر نفسك</h2>
+                <div id="levels"></div>
 
-            <div class="services-container">
-
-                <div class="service-card">
-                    <h3>🌐 تصميم المواقع</h3>
-                    <p>تصميم صفحات ويب جميلة ومنظمة باستخدام HTML وCSS.</p>
+                <div id="questionArea" style="display: none;">
+                    <h3 id="questionNumber"></h3>
+                    <h2 id="questionWord"></h2>
+                    <p>اختر المعنى الصحيح:</p>
+                    <div id="answers"></div>
+                    <p id="feedback"></p>
+                    <button id="nextQuestionBtn" style="display: none;">السؤال التالي</button>
                 </div>
 
-                <div class="service-card">
-                    <h3>🐍 برمجة بايثون</h3>
-                    <p>تعلم البرمجة وبناء برامج مفيدة ومشروعات جديدة.</p>
+                <button id="quizBackBtn">العودة للرئيسية</button>
+            </section>
+
+            <section id="review" style="display: none;">
+                <h2>🔄 مراجعة الكلمات</h2>
+                <div id="reviewLevels"></div>
+
+                <div id="reviewQuestionArea" style="display: none;">
+                    <h3 id="reviewQuestionNumber"></h3>
+                    <h2 id="reviewQuestionWord"></h2>
+
+                    <input
+                        type="text"
+                        id="reviewAnswer"
+                        placeholder="اكتب الكلمة الألمانية هنا..."
+                        autocomplete="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                    >
+
+                    <button id="checkReviewBtn">تحقق من الإجابة</button>
+                    <p id="reviewFeedback"></p>
+                    <div id="reviewSoundArea" style="display: none;"></div>
+                    <button id="nextReviewBtn" style="display: none;">السؤال التالي</button>
                 </div>
 
-                <div class="service-card">
-                    <h3>🎮 تطوير الألعاب</h3>
-                    <p>إنشاء ألعاب ثنائية الأبعاد وتجربة أفكار ممتعة.</p>
+                <button id="reviewBackBtn">العودة للرئيسية</button>
+            </section>
+
+            <section id="progress" style="display: none;">
+                <h2>📊 مستوى التقدم</h2>
+
+                <div class="progress-card">
+                    <h3>🧠 الاختبار</h3>
+                    <p id="quizProgressText"></p>
+                    <div class="progress-track">
+                        <div id="quizProgressBar" class="progress-fill"></div>
+                    </div>
                 </div>
 
-            </div>
-        </section>
+                <div class="progress-card">
+                    <h3>🔄 مراجعة الكلمات</h3>
+                    <p id="reviewProgressText"></p>
+                    <div class="progress-track">
+                        <div id="reviewProgressBar" class="progress-fill"></div>
+                    </div>
+                </div>
 
-        <img src="car.jpg" alt="صورة سيارة" width="300">
+                <button id="progressBackBtn">العودة للرئيسية</button>
+            </section>
 
-        <br><br>
+            <!-- صفحة تصريفات الأفعال -->
+            <section id="verbs" style="display: none;">
+                <h2>📖 تصريفات الأفعال الألمانية</h2>
 
-        <a class="my-button" href="https://www.google.com">
-            افتح جوجل
-        </a>
+                <button id="verbsBackBtn">العودة للرئيسية</button>
 
-        <br><br>
-
-        <a class="my-button" href="deutsch-lernen/">
-            🇩🇪 Deutsch Lernen - تعلم الألماني
-        </a>
-
-        <br><br>
-
-        <a class="my-button" href="English_Lernen/">
-            🇬🇧 English Lernen - تعلم الإنجليزي
-        </a>
-
-        <section id="contact" class="info-section">
-            <h2>تواصل معنا</h2>
-            <p>عندك سؤال أو اقتراح؟ ابعتلنا رسالة.</p>
-        
-            <form id="contact-form" action="https://formsubmit.app/f/u76w3m9exr" method="POST">
-                <label for="visitor-name">الاسم:</label>
                 <input
                     type="text"
-                    id="visitor-name"
-                    name="name"
-                    placeholder="اكتب اسمك"
-                    required
+                    id="verbSearch"
+                    placeholder="ابحث عن فعل ألماني أو معناه بالعربي..."
+                    autocomplete="off"
                 >
-        
-                <label for="visitor-email">البريد الإلكتروني:</label>
-                <input
-                    type="email"
-                    id="visitor-email"
-                    name="email"
-                    placeholder="example@gmail.com"
-                    required
-                >
-        
-                <label for="visitor-message">رسالتك:</label>
-                <textarea
-                    id="visitor-message"
-                    name="message"
-                    placeholder="اكتب رسالتك هنا"
-                    rows="5"
-                    required
-                ></textarea>
 
-                <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+                <div id="verbsList"></div>
+            </section>
 
-                <button type="submit" class="my-button">
-                    إرسال الرسالة
-                </button>
-        
-                <p id="form-message" aria-live="polite"></p>
-        
-            </form>
-        </section>
+            <!-- صفحة قواعد اللغة الألمانية -->
+            <section id="grammar" style="display: none;">
+                <h2>📘 قواعد اللغة الألمانية Grammatik</h2>
+
+                <button id="grammarBackBtn">العودة للرئيسية</button>
+
+                <div id="grammarList"></div>
+            </section>
+
+            <div class="menu">
+                <button id="dictionaryBtn">📚 <span>قاموس الكلمات</span></button>
+                <button id="quizBtn">🧠 <span>اختبر نفسك</span></button>
+                <button id="reviewBtn">🔄 <span>مراجعة الكلمات</span></button>
+                <button id="progressBtn">📊 <span>مستوى التقدم</span></button>
+                <button id="verbsBtn">📖 <span>تصريفات الأفعال</span></button>
+                <button id="grammarBtn">📘 <span>قواعد الجرامر</span></button>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>Viel Erfolg! 🌟</p>
+            <p>بالتوفيق والنجاح</p>
+        </footer>
 
     </div>
 
+    <button id="scrollTopBtn" title="الرجوع لأعلى">⬆</button>
+
+    <script src="words.js"></script>
+    <script src="verbs.js"></script>
+    <script src="grammar.js"></script>
+    <script src="app.js"></script>
+
     <script>
-
-        const themeButton = document.getElementById("theme-button");
-
-        // استرجاع الوضع المحفوظ عند فتح الصفحة
-        if (localStorage.getItem("theme") === "dark") {
-            document.body.classList.add("dark-mode");
-            themeButton.textContent = "☀️ الوضع الفاتح";
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./service-worker.js");
         }
-
-        themeButton.addEventListener("click", function () {
-            document.body.classList.toggle("dark-mode");
-
-            if (document.body.classList.contains("dark-mode")) {
-                themeButton.textContent = "☀️ الوضع الفاتح";
-                localStorage.setItem("theme", "dark");
-            } else {
-                themeButton.textContent = "🌙 الوضع الليلي";
-                localStorage.setItem("theme", "light");
-            }
-        });
-
     </script>
-
-    <footer class="site-footer">
-        <p>© 2026 - موقع محمود</p>
-        <p>تم تصميم الموقع باستخدام HTML وCSS وJavaScript</p>
-    </footer>
-    
-    <a href="#top" class="back-to-top" aria-label="العودة إلى أعلى الصفحة">↑</a>
 
 </body>
 </html>
