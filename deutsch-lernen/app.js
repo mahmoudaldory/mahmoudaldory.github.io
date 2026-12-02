@@ -976,6 +976,110 @@ verbSearch.addEventListener("input", function () {
 
 
 // ===================================
+// صفحة قواعد اللغة الألمانية Grammatik
+// ===================================
+
+const grammarBtn = document.getElementById("grammarBtn");
+const grammarPage = document.getElementById("grammar");
+const grammarBackBtn = document.getElementById("grammarBackBtn");
+const grammarList = document.getElementById("grammarList");
+
+// إنشاء بطاقة لكل موضوع
+function createGrammarCard(topic) {
+    const card = document.createElement("div");
+
+    card.style.cssText =
+        "background:white;padding:15px;margin:12px 0;" +
+        "border-radius:12px;border:1px solid #dce5ef;" +
+        "text-align:right;";
+
+    const title = document.createElement("h3");
+    title.textContent = topic.title || "";
+    title.style.color = "#173b63";
+
+    const unit = document.createElement("small");
+    unit.textContent = topic.unit || "";
+
+    const explanation = document.createElement("p");
+    explanation.textContent = topic.explanation || "";
+    explanation.style.whiteSpace = "pre-line";
+
+    card.appendChild(title);
+    card.appendChild(unit);
+    card.appendChild(explanation);
+
+    // الأمثلة
+    if (Array.isArray(topic.examples)) {
+        const examplesTitle = document.createElement("h4");
+        examplesTitle.textContent = "أمثلة:";
+        card.appendChild(examplesTitle);
+
+        topic.examples.forEach(function (example) {
+            const exampleText = document.createElement("p");
+
+            if (typeof example === "string") {
+                exampleText.textContent = example;
+            } else {
+                exampleText.textContent =
+                    [example.de, example.ar]
+                    .filter(Boolean)
+                    .join(" — ");
+            }
+
+            exampleText.style.whiteSpace = "pre-line";
+            card.appendChild(exampleText);
+        });
+    }
+
+    // ملاحظات إضافية
+    if (topic.notes) {
+        const notes = document.createElement("p");
+        notes.textContent = "💡 ملاحظة: " + topic.notes;
+        notes.style.cssText =
+            "background:#f1f5f9;padding:10px;" +
+            "border-radius:8px;white-space:pre-line;";
+
+        card.appendChild(notes);
+    }
+
+    return card;
+}
+
+// عرض جميع موضوعات الجرامر
+function displayGrammar() {
+    grammarList.innerHTML = "";
+
+    grammarTopics.forEach(function (topic) {
+        grammarList.appendChild(createGrammarCard(topic));
+    });
+}
+
+// فتح صفحة الجرامر
+grammarBtn.onclick = function () {
+    menu.style.display = "none";
+
+    dictionary.style.display = "none";
+    quiz.style.display = "none";
+    review.style.display = "none";
+    progress.style.display = "none";
+    verbsPage.style.display = "none";
+
+    grammarPage.style.display = "block";
+
+    displayGrammar();
+    window.scrollTo(0, 0);
+};
+
+// العودة للرئيسية من الجرامر
+grammarBackBtn.onclick = function () {
+    grammarPage.style.display = "none";
+    menu.style.display = "grid";
+
+    window.scrollTo(0, 0);
+};
+
+
+// ===================================
 // زر الرجوع لأعلى الصفحة
 // ===================================
 
@@ -1002,7 +1106,8 @@ history.replaceState({ appHome: true }, "", location.href);
     quizBtn,
     reviewBtn,
     progressBtn,
-    verbsBtn
+    verbsBtn,
+    grammarBtn
 ].forEach(function (btn) {
     btn.addEventListener("click", function () {
         history.pushState({ appPage: true }, "", location.href);
@@ -1024,6 +1129,12 @@ window.addEventListener("popstate", function () {
         return;
     }
 
+    // الرجوع من صفحة الجرامر
+    if (grammarPage.style.display !== "none") {
+        grammarBackBtn.click();
+        return;
+    }
+    
     // الرجوع من مستوى التقدم
     if (progress.style.display !== "none") {
         progressBackBtn.click();
