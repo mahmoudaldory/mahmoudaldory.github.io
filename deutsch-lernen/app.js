@@ -826,6 +826,9 @@ const pronouns = [
 // إنشاء بطاقة الفعل
 
 
+// إنشاء بطاقة الفعل
+
+
 function createVerbCard(verb) {
     const card = document.createElement("div");
 
@@ -854,68 +857,315 @@ function createVerbCard(verb) {
     };
 
     const heading = document.createElement("h4");
-    heading.textContent = "التصريف في زمن المضارع Präsens";
+    heading.style.cssText = "margin-top:15px;color:#173b63;";
+
+    const switchBox = document.createElement("div");
+    switchBox.style.cssText =
+        "display:flex;gap:8px;margin:12px 0;flex-wrap:wrap;";
+
+    const presentBtn = document.createElement("button");
+    presentBtn.textContent = "Präsens - المضارع";
+
+    const perfektBtn = document.createElement("button");
+    perfektBtn.textContent = "Perfekt - الماضي";
+
+    // زر الماضي البسيط يظهر فقط عند وجود التصريفات
+    const hasPrateritum =
+        Array.isArray(verb.prateritum) &&
+        verb.prateritum.length >= 6;
+
+    const prateritumBtn = document.createElement("button");
+    prateritumBtn.textContent = "Präteritum - الماضي البسيط";
 
     const table = document.createElement("table");
     table.style.cssText =
         "width:100%;border-collapse:collapse;margin-top:10px;";
 
-    pronouns.forEach(function (pronoun, index) {
-        const row = document.createElement("tr");
+    // عرض زمن المضارع Präsens
+    function showPrasens() {
+        heading.textContent = "التصريف في زمن المضارع Präsens";
+        table.innerHTML = "";
 
-        const pronounCell = document.createElement("td");
-        pronounCell.textContent = pronoun;
+        pronouns.forEach(function (pronoun, index) {
+            const row = document.createElement("tr");
 
-        const formCell = document.createElement("td");
-        formCell.textContent = verb.forms[index];
+            const pronounCell = document.createElement("td");
+            pronounCell.textContent = pronoun;
 
-        pronounCell.style.cssText =
-            "padding:9px;border:1px solid #dce5ef;font-weight:bold;";
+            const formCell = document.createElement("td");
+            formCell.textContent = verb.forms[index] || "—";
 
-        formCell.style.cssText =
-            "padding:9px;border:1px solid #dce5ef;color:#173b63;";
+            pronounCell.style.cssText =
+                "padding:9px;border:1px solid #dce5ef;font-weight:bold;";
 
-        const speakCell = document.createElement("td");
-        speakCell.style.cssText =
-            "padding:5px;border:1px solid #dce5ef;";
+            formCell.style.cssText =
+                "padding:9px;border:1px solid #dce5ef;color:#173b63;";
 
-        const soundBtn = document.createElement("button");
-        soundBtn.textContent = "🔊";
-        soundBtn.title = "نطق التصريف فقط";
-        soundBtn.onclick = function () {
-            speakWord(verb.forms[index], 1);
+            const speakCell = document.createElement("td");
+            speakCell.style.cssText =
+                "padding:5px;border:1px solid #dce5ef;";
+
+            const soundBtn = document.createElement("button");
+            soundBtn.textContent = "🔊";
+            soundBtn.onclick = function () {
+                speakWord(verb.forms[index], 1);
+            };
+
+            const slowSoundBtn = document.createElement("button");
+            slowSoundBtn.textContent = "🐢";
+            slowSoundBtn.onclick = function () {
+                speakWord(verb.forms[index], 0.4);
+            };
+
+            speakCell.appendChild(soundBtn);
+            speakCell.appendChild(slowSoundBtn);
+
+            row.appendChild(pronounCell);
+            row.appendChild(formCell);
+            row.appendChild(speakCell);
+
+            table.appendChild(row);
+        });
+
+        presentBtn.style.background = "#173b63";
+        presentBtn.style.color = "white";
+
+        perfektBtn.style.background = "";
+        perfektBtn.style.color = "";
+
+        prateritumBtn.style.background = "";
+        prateritumBtn.style.color = "";
+    }
+
+    // عرض زمن الماضي المركب Perfekt
+    function showPerfekt() {
+        heading.textContent = "التصريف في زمن الماضي المركب Perfekt";
+        table.innerHTML = "";
+
+        const data = perfektData[verb.de];
+
+        // الأفعال الناقصة Modalverben
+        const modalVerbs = {
+            "können": "gekonnt",
+            "müssen": "gemusst",
+            "dürfen": "gedurft",
+            "sollen": "gesollt",
+            "wollen": "gewollt",
+            "mögen": "gemocht"
         };
 
-        const slowSoundBtn = document.createElement("button");
-        slowSoundBtn.textContent = "🐢";
-        slowSoundBtn.title = "نطق التصريف ببطء فقط";
-        slowSoundBtn.onclick = function () {
-            speakWord(verb.forms[index], 0.4);
-        };
+        if (modalVerbs[verb.de]) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
 
-        speakCell.appendChild(soundBtn);
-        speakCell.appendChild(slowSoundBtn);
+            cell.colSpan = 3;
+            cell.textContent =
+                "هذا فعل ناقص. عند استخدامه مع فعل آخر في Perfekt " +
+                "نستخدم Ersatzinfinitiv، مثل: Ich habe lernen können. " +
+                "أما استخدامه وحده فيكون: Ich habe das " +
+                modalVerbs[verb.de] + ".";
 
-        row.appendChild(pronounCell);
-        row.appendChild(formCell);
-        row.appendChild(speakCell);
+            cell.style.cssText =
+                "padding:12px;border:1px solid #dce5ef;text-align:right;line-height:1.8;";
 
-        table.appendChild(row);
-    });
+            row.appendChild(cell);
+            table.appendChild(row);
+
+        } else if (!data) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 3;
+            cell.textContent =
+                "لم تتم إضافة تصريف هذا الفعل في زمن Perfekt بعد.";
+
+            cell.style.cssText =
+                "padding:12px;border:1px solid #dce5ef;text-align:center;";
+
+            row.appendChild(cell);
+            table.appendChild(row);
+
+        } else {
+            const auxForms = perfektAuxForms[data.aux];
+
+            if (!auxForms) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+
+                cell.colSpan = 3;
+                cell.textContent =
+                    "بيانات الفعل المساعد لهذا الفعل غير مكتملة.";
+
+                row.appendChild(cell);
+                table.appendChild(row);
+
+            } else {
+                const reflexivePronouns = [
+                    "mich", "dich", "sich",
+                    "uns", "euch", "sich"
+                ];
+
+                const isReflexive = verb.de.startsWith("sich ");
+
+                const reflexivePrepositions = {
+                    "sich freuen auf": "auf etwas",
+                    "sich freuen über": "über etwas",
+                    "sich erinnern an": "an etwas"
+                };
+
+                const extraPhrase =
+                    reflexivePrepositions[verb.de] || "";
+
+                pronouns.forEach(function (pronoun, index) {
+                    const row = document.createElement("tr");
+
+                    const pronounCell = document.createElement("td");
+                    pronounCell.textContent = pronoun;
+
+                    const formCell = document.createElement("td");
+
+                    let fullForm;
+
+                    if (isReflexive) {
+                        fullForm =
+                            auxForms[index] + " " +
+                            reflexivePronouns[index] + " " +
+                            (extraPhrase ? extraPhrase + " " : "") +
+                            data.part;
+                    } else {
+                        fullForm = auxForms[index] + " " + data.part;
+                    }
+
+                    formCell.textContent = fullForm;
+
+                    pronounCell.style.cssText =
+                        "padding:9px;border:1px solid #dce5ef;font-weight:bold;";
+
+                    formCell.style.cssText =
+                        "padding:9px;border:1px solid #dce5ef;color:#173b63;";
+
+                    const speakCell = document.createElement("td");
+                    speakCell.style.cssText =
+                        "padding:5px;border:1px solid #dce5ef;";
+
+                    const soundBtn = document.createElement("button");
+                    soundBtn.textContent = "🔊";
+                    soundBtn.onclick = function () {
+                        speakWord(fullForm, 1);
+                    };
+
+                    const slowSoundBtn = document.createElement("button");
+                    slowSoundBtn.textContent = "🐢";
+                    slowSoundBtn.onclick = function () {
+                        speakWord(fullForm, 0.4);
+                    };
+
+                    speakCell.appendChild(soundBtn);
+                    speakCell.appendChild(slowSoundBtn);
+
+                    row.appendChild(pronounCell);
+                    row.appendChild(formCell);
+                    row.appendChild(speakCell);
+
+                    table.appendChild(row);
+                });
+            }
+        }
+
+        perfektBtn.style.background = "#173b63";
+        perfektBtn.style.color = "white";
+
+        presentBtn.style.background = "";
+        presentBtn.style.color = "";
+
+        prateritumBtn.style.background = "";
+        prateritumBtn.style.color = "";
+    }
+
+    // عرض زمن الماضي البسيط Präteritum
+    function showPrateritum() {
+        if (!hasPrateritum) return;
+
+        heading.textContent = "التصريف في زمن الماضي البسيط Präteritum";
+        table.innerHTML = "";
+
+        pronouns.forEach(function (pronoun, index) {
+            const row = document.createElement("tr");
+
+            const pronounCell = document.createElement("td");
+            pronounCell.textContent = pronoun;
+
+            const formCell = document.createElement("td");
+            formCell.textContent = verb.prateritum[index];
+
+            pronounCell.style.cssText =
+                "padding:9px;border:1px solid #dce5ef;font-weight:bold;";
+
+            formCell.style.cssText =
+                "padding:9px;border:1px solid #dce5ef;color:#173b63;";
+
+            const speakCell = document.createElement("td");
+            speakCell.style.cssText =
+                "padding:5px;border:1px solid #dce5ef;";
+
+            const soundBtn = document.createElement("button");
+            soundBtn.textContent = "🔊";
+            soundBtn.onclick = function () {
+                speakWord(verb.prateritum[index], 1);
+            };
+
+            const slowSoundBtn = document.createElement("button");
+            slowSoundBtn.textContent = "🐢";
+            slowSoundBtn.onclick = function () {
+                speakWord(verb.prateritum[index], 0.4);
+            };
+
+            speakCell.appendChild(soundBtn);
+            speakCell.appendChild(slowSoundBtn);
+
+            row.appendChild(pronounCell);
+            row.appendChild(formCell);
+            row.appendChild(speakCell);
+
+            table.appendChild(row);
+        });
+
+        prateritumBtn.style.background = "#173b63";
+        prateritumBtn.style.color = "white";
+
+        presentBtn.style.background = "";
+        presentBtn.style.color = "";
+
+        perfektBtn.style.background = "";
+        perfektBtn.style.color = "";
+    }
+
+    // ربط أزرار التبديل
+    presentBtn.onclick = showPrasens;
+    perfektBtn.onclick = showPerfekt;
+    prateritumBtn.onclick = showPrateritum;
+
+    switchBox.appendChild(presentBtn);
+    switchBox.appendChild(perfektBtn);
+
+    if (hasPrateritum) {
+        switchBox.appendChild(prateritumBtn);
+    }
 
     card.appendChild(title);
     card.appendChild(meaning);
     card.appendChild(normalBtn);
     card.appendChild(slowBtn);
     card.appendChild(heading);
+    card.appendChild(switchBox);
     card.appendChild(table);
+
+    showPrasens();
 
     return card;
 }
 
-
 // عرض الأفعال
-
 function displayVerbs(list) {
     verbsList.innerHTML = "";
 
@@ -931,13 +1181,13 @@ function displayVerbs(list) {
 
 
 // فتح صفحة تصريف الأفعال
-
 verbsBtn.onclick = function () {
     menu.style.display = "none";
     dictionary.style.display = "none";
     quiz.style.display = "none";
     review.style.display = "none";
     progress.style.display = "none";
+
     verbsPage.style.display = "block";
 
     verbSearch.value = "";
@@ -948,7 +1198,6 @@ verbsBtn.onclick = function () {
 
 
 // العودة للرئيسية من التصريفات
-
 verbsBackBtn.onclick = function () {
     verbsPage.style.display = "none";
     menu.style.display = "grid";
@@ -959,7 +1208,6 @@ verbsBackBtn.onclick = function () {
 
 
 // البحث عن فعل
-
 verbSearch.addEventListener("input", function () {
     const search = verbSearch.value.trim().toLocaleLowerCase("de-DE");
 
