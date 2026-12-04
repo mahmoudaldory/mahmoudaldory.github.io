@@ -1,158 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <title>أول موقع ليا</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <meta name="description" content="الموقع الشخصي لمحمود عثمان - تطوير المواقع والبرامج والألعاب.">
+  <title>محمود عثمان | مطور مواقع وبرامج وألعاب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
-
 <body>
-
-    <header class="site-header" id="top">
-        <h1> محمود عثمان </h1>
-        <p>أهلاً بيكم في موقعي الشخصي</p>
-    </header>
-
-    <nav class="menu">
-        <a href="#home">الرئيسية</a>
-        <a href="#about">من أنا</a>
-        <a href="#services">خدماتي</a>
-        <a href="projects.html">أعمالي</a>
-        <a href="#contact">تواصل معنا</a>
-        <button id="theme-button">🌙 الوضع الليلي</button>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">M</span><span>MAHMOUD<span class="brand-dot">.</span></span></a>
+    <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a class="active" href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+      <a href="#about" data-ar="من أنا" data-en="About">من أنا</a>
+      <a href="#explore" data-ar="استكشف" data-en="Explore">استكشف</a>
+      <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
     </nav>
+    <div class="nav-actions"><button class="icon-btn" data-theme-toggle aria-label="تغيير الوضع">◐</button><button class="lang-btn" data-lang-toggle>EN</button></div>
+  </header>
 
-    <div class="card" id="home">
+  <main>
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i><span data-ar="مساحة للإبداع والتقنية" data-en="A space for creativity & technology">مساحة للإبداع والتقنية</span></span>
+        <h1><span data-ar="أحوّل الأفكار" data-en="Turning ideas">أحوّل الأفكار</span><br><span class="gradient-text" data-ar="إلى تجارب رقمية" data-en="into digital experiences">إلى تجارب رقمية</span></h1>
+        <p data-ar="أنا محمود عثمان، مهتم بتطوير المواقع والبرامج والألعاب. هنا هتلاقوا مشاريعي وتجارب أشاركها معاكم خطوة بخطوة." data-en="I'm Mahmoud Othman, interested in building websites, software and games. Explore my projects and experiments as I grow.">أنا محمود عثمان، مهتم بتطوير المواقع والبرامج والألعاب. هنا هتلاقوا مشاريعي وتجارب أشاركها معاكم خطوة بخطوة.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#explore" data-ar="استكشف أعمالي ↗" data-en="Explore my work ↗">استكشف أعمالي ↗</a><a class="btn btn-ghost" href="#about" data-ar="اعرف أكتر" data-en="Know more">اعرف أكتر</a></div>
+        <div class="hero-meta"><span><b class="meta-dot purple"></b><span data-ar="تطوير وإبداع" data-en="Build & create">تطوير وإبداع</span></span><span><b class="meta-dot cyan"></b>HTML · CSS · JavaScript · Python</span></div>
+      </div>
+      <div class="hero-art" aria-label="لوحة فنية تجريدية"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="art-core"><span>CODE</span><strong>&lt;/&gt;</strong><small>CREATE · BUILD · PLAY</small></div><div class="float-chip chip-one">✦ DESIGN</div><div class="float-chip chip-two">⌘ DEVELOP</div><div class="art-glow"></div></div>
+    </section>
 
-        <h2>أهلاً بيكم في موقعي الأول</h2>
+    <section class="section-wrap intro-grid" id="about">
+      <div><span class="section-kicker" data-ar="01 / نبذة بسيطة" data-en="01 / A LITTLE ABOUT ME">01 / نبذة بسيطة</span><h2 data-ar="أهلاً بيكم في عالمي." data-en="Welcome to my world.">أهلاً بيكم في عالمي.</h2></div>
+      <p data-ar="بحب أتعلم وأجرّب وأحوّل الأفكار لمشروعات حقيقية، من صفحات الويب إلى البرامج والألعاب. الموقع ده هو المكان اللي بجمع فيه شغلي وروابط مشاريعي." data-en="I enjoy learning, experimenting and turning ideas into real projects—from web pages to software and games. This is where I bring my work and project links together.">بحب أتعلم وأجرّب وأحوّل الأفكار لمشروعات حقيقية، من صفحات الويب إلى البرامج والألعاب. الموقع ده هو المكان اللي بجمع فيه شغلي وروابط مشاريعي.</p>
+    </section>
 
-        <section id="about" class="info-section">
-            <h2>من أنا؟</h2>
-            <p>
-                أنا محمودعثمان . أعمل فى البرمجة وتصميم المواقع والألعاب.
-                ثائية وثلاثية الأبعاد و الموبيل أبلكيشن   
-            </p>
-        </section>
-        
-        <section id="services" class="services-section">
-            <h2>خدماتي</h2>
+    <section class="section-wrap explore-section" id="explore">
+      <div class="section-heading"><div><span class="section-kicker" data-ar="02 / استكشف الموقع" data-en="02 / EXPLORE THE SITE">02 / استكشف الموقع</span><h2 data-ar="اختار القسم اللي يهمك" data-en="Find what you're looking for">اختار القسم اللي يهمك</h2></div><a class="text-link" href="projects.html" data-ar="كل الأعمال ↗" data-en="All projects ↗">كل الأعمال ↗</a></div>
+      <div class="category-grid">
+        <a class="category-card games-card" href="games.html"><span class="category-icon">🎮</span><span class="category-number">01</span><h3 data-ar="الألعاب" data-en="Games">الألعاب</h3><p data-ar="تجارب وألعاب من تطويري، مع صور وتفاصيل كل مشروع." data-en="Games and experiments I've built, with screenshots and project details.">تجارب وألعاب من تطويري، مع صور وتفاصيل كل مشروع.</p><span class="card-arrow">↗</span></a>
+        <a class="category-card software-card" href="software.html"><span class="category-icon">💻</span><span class="category-number">02</span><h3 data-ar="البرامج" data-en="Software">البرامج</h3><p data-ar="برامج وتطبيقات وأدوات رقمية، وروابطها عند توفرها." data-en="Software, apps and digital tools, with links when available.">برامج وتطبيقات وأدوات رقمية، وروابطها عند توفرها.</p><span class="card-arrow">↗</span></a>
+        <a class="category-card web-card" href="websites.html"><span class="category-icon">🌐</span><span class="category-number">03</span><h3 data-ar="تطوير المواقع" data-en="Web development">تطوير المواقع</h3><p data-ar="مواقع وصفحات ويب صممتها واشتغلت على تطويرها." data-en="Websites and pages I've designed and developed.">مواقع وصفحات ويب صممتها واشتغلت على تطويرها.</p><span class="card-arrow">↗</span></a>
+      </div>
+    </section>
 
-            <div class="services-container">
+    <section class="section-wrap about-strip">
+      <div class="strip-symbol">✳</div><div><span class="section-kicker" data-ar="التقنيات اللي بتعلمها وبستخدمها" data-en="TOOLS & TECHNOLOGIES">التقنيات اللي بتعلمها وبستخدمها</span><h2>HTML <span>•</span> CSS <span>•</span> JavaScript <span>•</span> Python <span>•</span> Pygame</h2></div>
+    </section>
 
-                <div class="service-card">
-                    <h3>🌐 تصميم المواقع</h3>
-                    <p>تصميم صفحات ويب جميلة ومنظمة باستخدام HTML وCSS.</p>
-                </div>
-
-                <div class="service-card">
-                    <h3>🐍 برمجة بايثون</h3>
-                    <p>تعلم البرمجة وبناء برامج مفيدة ومشروعات جديدة.</p>
-                </div>
-
-                <div class="service-card">
-                    <h3>🎮 تطوير الألعاب</h3>
-                    <p>إنشاء ألعاب ثنائية الأبعاد وثلاثيةالأبعاد .</p>
-                </div>
-
-            </div>
-        </section>
-
-        <img src="car.jpg" alt="صورة سيارة" width="300">
-
-        <br><br>
-
-        <a class="my-button" href="https://www.google.com">
-            افتح جوجل
-        </a>
-
-        <br><br>
-
-        <a class="my-button" href="deutsch-lernen/">
-            🇩🇪 Deutsch Lernen - تعلم الألماني
-        </a>
-
-
-        <br><br>
-
-        <a class="my-button" href="English_Lernen/">
-            🇬🇧 English Lernen - تعلم الإنجليزي
-        </a>
-
-        <section id="contact" class="info-section">
-            <h2>تواصل معنا</h2>
-            <p>عندك سؤال أو اقتراح؟ ابعتلنا رسالة.</p>
-        
-            <form id="contact-form" action="https://formsubmit.app/f/u76w3m9exr" method="POST">
-                <label for="visitor-name">الاسم:</label>
-                <input
-                    type="text"
-                    id="visitor-name"
-                    name="name"
-                    placeholder="اكتب اسمك"
-                    required
-                >
-        
-                <label for="visitor-email">البريد الإلكتروني:</label>
-                <input
-                    type="email"
-                    id="visitor-email"
-                    name="email"
-                    placeholder="example@gmail.com"
-                    required
-                >
-        
-                <label for="visitor-message">رسالتك:</label>
-                <textarea
-                    id="visitor-message"
-                    name="message"
-                    placeholder="اكتب رسالتك هنا"
-                    rows="5"
-                    required
-                ></textarea>
-
-                <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-
-                <button type="submit" class="my-button">
-                    إرسال الرسالة
-                </button>
-        
-                <p id="form-message" aria-live="polite"></p>
-        
-            </form>
-        </section>
-
-    </div>
-
-    <script>
-
-        const themeButton = document.getElementById("theme-button");
-
-        // استرجاع الوضع المحفوظ عند فتح الصفحة
-        if (localStorage.getItem("theme") === "dark") {
-            document.body.classList.add("dark-mode");
-            themeButton.textContent = "☀️ الوضع الفاتح";
-        }
-
-        themeButton.addEventListener("click", function () {
-            document.body.classList.toggle("dark-mode");
-
-            if (document.body.classList.contains("dark-mode")) {
-                themeButton.textContent = "☀️ الوضع الفاتح";
-                localStorage.setItem("theme", "dark");
-            } else {
-                themeButton.textContent = "🌙 الوضع الليلي";
-                localStorage.setItem("theme", "light");
-            }
-        });
-
-    </script>
-
-    <footer class="site-footer">
-        <p>© 2026 - موقع محمود عثمان </p>
-        <p>تم تصميم الموقع باستخدام HTML وCSS وJavaScript</p>
-    </footer>
-    
-    <a href="#top" class="back-to-top" aria-label="العودة إلى أعلى الصفحة">↑</a>
-
+    <section class="section-wrap contact-section" id="contact">
+      <div class="contact-copy"><span class="section-kicker" data-ar="03 / خلينا نتواصل" data-en="03 / GET IN TOUCH">03 / خلينا نتواصل</span><h2 data-ar="عندك فكرة أو اقتراح؟" data-en="Have an idea or suggestion?">عندك فكرة أو اقتراح؟</h2><p data-ar="يسعدني استقبال رسالتك أو اقتراحك من خلال النموذج." data-en="I'd be glad to receive your message or suggestion through this form.">يسعدني استقبال رسالتك أو اقتراحك من خلال النموذج.</p></div>
+      <form class="contact-form" action="https://formsubmit.app/f/u76w3m9exr" method="POST">
+        <label><span data-ar="الاسم" data-en="Name">الاسم</span><input type="text" name="name" placeholder="اكتب اسمك" data-placeholder-ar="اكتب اسمك" data-placeholder-en="Your name" required></label>
+        <label><span data-ar="البريد الإلكتروني" data-en="Email address">البريد الإلكتروني</span><input type="email" name="email" placeholder="example@gmail.com" required></label>
+        <label><span data-ar="رسالتك" data-en="Your message">رسالتك</span><textarea name="message" rows="4" placeholder="اكتب رسالتك هنا" data-placeholder-ar="اكتب رسالتك هنا" data-placeholder-en="Write your message here" required></textarea></label>
+        <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off"><button class="btn btn-primary" type="submit" data-ar="إرسال الرسالة ↗" data-en="Send message ↗">إرسال الرسالة ↗</button>
+      </form>
+    </section>
+  </main>
+  <footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">M</span><span>MAHMOUD<span class="brand-dot">.</span></span></a><p data-ar="© 2026 محمود عثمان — كل الحقوق محفوظة" data-en="© 2026 Mahmoud Othman — All rights reserved">© 2026 محمود عثمان — كل الحقوق محفوظة</p><a href="#top" data-ar="للأعلى ↑" data-en="Back to top ↑">للأعلى ↑</a></footer>
 </body>
 </html>
