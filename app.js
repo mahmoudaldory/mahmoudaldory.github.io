@@ -17,7 +17,7 @@
     document.title = value === "ar" ? (document.body.dataset.titleAr || "محمود عثمان | مطور مواقع وبرامج وألعاب") : (document.body.dataset.titleEn || "Mahmoud Othman | Developer");
     localStorage.setItem("portfolio-lang", value);
   };
-  // Use a per-game visual placeholder whenever its image is missing or renamed.
+  // Use a visual placeholder whenever a project image is missing or renamed.
   document.querySelectorAll(".project-image[data-fallback-title]").forEach(img => {
     img.addEventListener("error", () => {
       if (img.dataset.fallbackApplied) return;
