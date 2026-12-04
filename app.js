@@ -17,6 +17,17 @@
     document.title = value === "ar" ? (document.body.dataset.titleAr || "محمود عثمان | مطور مواقع وبرامج وألعاب") : (document.body.dataset.titleEn || "Mahmoud Othman | Developer");
     localStorage.setItem("portfolio-lang", value);
   };
+  // Use a per-game visual placeholder whenever its image is missing or renamed.
+  document.querySelectorAll(".project-image[data-fallback-title]").forEach(img => {
+    img.addEventListener("error", () => {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "true";
+      const title = (img.dataset.fallbackTitle || "Game").replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+      const icon = img.dataset.fallbackIcon || "🎮";
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#182b59"/><stop offset="1" stop-color="#713f8f"/></linearGradient></defs><rect width="900" height="520" fill="url(#g)"/><circle cx="450" cy="205" r="130" fill="#ffffff" fill-opacity=".10"/><text x="450" y="245" text-anchor="middle" font-size="150">' + icon + '</text><text x="450" y="420" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="42" font-weight="700">' + title + '</text></svg>';
+      img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }, { once: true });
+  });
   setTheme(theme); setLang(lang);
   document.querySelectorAll("[data-theme-toggle]").forEach(b => b.addEventListener("click", () => setTheme(body.classList.contains("light-mode") ? "dark" : "light")));
   document.querySelectorAll("[data-lang-toggle]").forEach(b => b.addEventListener("click", () => setLang(root.lang === "ar" ? "en" : "ar")));
