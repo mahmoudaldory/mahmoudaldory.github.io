@@ -1,0 +1,569 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #eef2f7;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.app {
+    max-width: 500px;
+    margin: 20px auto;
+    background: white;
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 5px 25px #00000015;
+}
+
+header {
+    text-align: center;
+    background: #173b63;
+    color: white;
+    padding: 30px 15px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 27px;
+    margin-bottom: 12px;
+    direction: ltr;
+}
+
+header p {
+    font-size: 14px;
+    margin: 7px 0;
+}
+
+/* القائمة الرئيسية */
+
+.menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.menu button {
+    border: none;
+    background: #f1f5fa;
+    border-radius: 18px;
+    padding: 25px 10px;
+    font-size: 35px;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #173b63;
+}
+
+.menu button span {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.menu button:hover {
+    background: #dceafa;
+    transform: translateY(-3px);
+}
+
+/* الفوتر */
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #173b63;
+    line-height: 2;
+    font-weight: bold;
+}
+
+/* صفحة قاموس الكلمات */
+
+#dictionary {
+    text-align: center;
+}
+
+#dictionary h2 {
+    color: #173b63;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* زر العودة للرئيسية */
+
+#backBtn {
+    display: block;
+    background: #173b63;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 12px;
+    font-size: 16px;
+    margin: 0 0 20px;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* البحث */
+
+#searchWord {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #dce5ef;
+    border-radius: 12px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+/* بطاقات الكلمات */
+
+#wordsList {
+    text-align: right;
+}
+
+#wordsList h3 {
+    margin-top: 15px;
+    direction: ltr;
+}
+
+/* صفحة اختبر نفسك */
+
+#quiz {
+    text-align: center;
+}
+
+#quiz h2 {
+    color: #173b63;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+/* أزرار المستويات */
+
+.levelBtn {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #173b63;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.levelBtn:disabled {
+    background: #aab7c5;
+    cursor: not-allowed;
+}
+
+/* زر العودة من الاختبار */
+
+#quizBackBtn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #dce5ef;
+    color: #173b63;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* منطقة الأسئلة */
+
+#questionArea {
+    margin-top: 25px;
+    text-align: center;
+}
+
+#questionNumber {
+    color: #173b63;
+    font-size: 18px;
+}
+
+#questionWord {
+    color: #173b63;
+    font-size: 30px;
+    margin: 25px 0;
+    direction: ltr;
+}
+
+/* اختيارات الإجابة */
+
+.answerBtn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 2px solid #dce5ef;
+    border-radius: 12px;
+    background: white;
+    color: #173b63;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.answerBtn:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+/* نتيجة الإجابة */
+
+#feedback {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* السؤال التالي */
+
+#nextQuestionBtn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #173b63;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+/* أزرار النطق في الاختبار */
+
+.soundBtn {
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    margin: 5px;
+    vertical-align: middle;
+    transition: 0.2s;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.normalSound {
+    background: #173b63;
+    color: white;
+    border: 2px solid #173b63;
+}
+
+.slowSound {
+    background: #e2edf8;
+    color: #173b63;
+    border: 2px solid #173b63;
+}
+
+.soundBtn:hover {
+    transform: scale(1.12);
+}
+
+/* صفحة مراجعة الكلمات */
+
+#review {
+    text-align: center;
+}
+
+#review h2 {
+    color: #173b63;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+#reviewQuestionArea {
+    margin-top: 25px;
+    text-align: center;
+}
+
+#reviewQuestionNumber {
+    color: #173b63;
+    font-size: 18px;
+}
+
+#reviewQuestionWord {
+    color: #173b63;
+    font-size: 28px;
+    margin: 25px 0;
+}
+
+#reviewAnswer {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #dce5ef;
+    border-radius: 12px;
+    font-size: 18px;
+    margin: 10px 0 15px;
+    text-align: center;
+    direction: ltr;
+}
+
+#checkReviewBtn,
+#nextReviewBtn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #173b63;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+#reviewFeedback {
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+#reviewSoundArea {
+    margin: 15px 0;
+    direction: ltr;
+}
+
+#reviewBackBtn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #dce5ef;
+    color: #173b63;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* تحسين العرض على الموبايل */
+
+@media (max-width: 400px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .app {
+        padding: 15px;
+        margin: 10px auto;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+}
+
+/* زر الرجوع لأعلى */
+
+#scrollTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: #173b63;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px #00000040;
+    z-index: 1000;
+}
+
+#scrollTopBtn:hover {
+    background: #24588d;
+}
+
+/* صفحة مستوى التقدم */
+
+#progress {
+    text-align: center;
+}
+
+#progress h2 {
+    color: #173b63;
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+.progress-card {
+    background: #f1f5fa;
+    border: 1px solid #dce5ef;
+    border-radius: 15px;
+    padding: 18px;
+    margin: 15px 0;
+    text-align: right;
+}
+
+.progress-card h3 {
+    color: #173b63;
+    margin-bottom: 12px;
+}
+
+.progress-card p {
+    color: #34495e;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 15px;
+    background: #dce5ef;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #2673b8;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#progressBackBtn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #173b63;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* صفحة تصريفات الأفعال */
+
+#verbs {
+    text-align: center;
+}
+
+#verbs h2 {
+    color: #173b63;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+#verbsBackBtn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 12px;
+    background: #173b63;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#verbSearch {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #dce5ef;
+    border-radius: 12px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+#verbsList {
+    text-align: right;
+}
+
+.verb-card {
+    background: #f1f5fa;
+    border: 1px solid #dce5ef;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.verb-card h3 {
+    color: #173b63;
+    font-size: 23px;
+    direction: ltr;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.verb-card p {
+    color: #34495e;
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.verb-card .soundBtn {
+    margin: 4px;
+}
+
+.verb-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.verb-card th,
+.verb-card td {
+    border: 1px solid #dce5ef;
+    padding: 9px 4px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.verb-card th {
+    background: #173b63;
+    color: white;
+}
+
+.verb-card td {
+    color: #173b63;
+    direction: ltr;
+}
+
+.verb-card tr:nth-child(even) {
+    background: #f1f5fa;
+}
+
+.verb-card table .soundBtn {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+    margin: 2px;
+}
+
+@media (max-width: 400px) {
+    .verb-card {
+        padding: 10px;
+    }
+
+    .verb-card th,
+    .verb-card td {
+        padding: 7px 2px;
+        font-size: 12px;
+    }
+
+    .verb-card table .soundBtn {
+        width: 27px;
+        height: 27px;
+        font-size: 13px;
+    }
+}

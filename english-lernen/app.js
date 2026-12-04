@@ -1,0 +1,1159 @@
+
+// ===================================
+// تطبيق English Lernen
+// ===================================
+
+
+// ===================================
+// وظيفة النطق باللغة الإنجليزية
+// ===================================
+
+function speakWord(text, speed) {
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-GB";
+    speech.rate = Math.max(0.1, Math.min(speed || 1, 1));
+    speech.pitch = 1;
+    speech.volume = 1;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(speech);
+}
+
+window.speakWord = speakWord;
+
+
+// ===================================
+// إعداد المستويات وحفظ التقدم
+// ===================================
+
+const QUESTIONS_PER_LEVEL = 15;
+const totalLevels = Math.ceil(words.length / QUESTIONS_PER_LEVEL);
+
+const STORAGE = {
+    quizUnlocked: "english_unlockedLevel",
+    quizCompleted: "english_quizCompletedLevel",
+    reviewUnlocked: "english_reviewUnlockedLevel",
+    reviewCompleted: "english_reviewCompletedLevel"
+};
+
+let unlockedLevel =
+    Number(localStorage.getItem(STORAGE.quizUnlocked)) || 1;
+
+let reviewUnlockedLevel =
+    Number(localStorage.getItem(STORAGE.reviewUnlocked)) || 1;
+
+unlockedLevel = Math.min(unlockedLevel, totalLevels);
+reviewUnlockedLevel = Math.min(reviewUnlockedLevel, totalLevels);
+
+
+// ===================================
+// عناصر التطبيق
+// ===================================
+
+const dictionaryBtn = document.getElementById("dictionaryBtn");
+const quizBtn = document.getElementById("quizBtn");
+const reviewBtn = document.getElementById("reviewBtn");
+const progressBtn = document.getElementById("progressBtn");
+const verbsBtn = document.getElementById("verbsBtn");
+
+const progress = document.getElementById("progress");
+const progressBackBtn = document.getElementById("progressBackBtn");
+
+const dictionary = document.getElementById("dictionary");
+const quiz = document.getElementById("quiz");
+const review = document.getElementById("review");
+const verbsPage = document.getElementById("verbs");
+
+const menu = document.querySelector(".menu");
+
+const backBtn = document.getElementById("backBtn");
+const quizBackBtn = document.getElementById("quizBackBtn");
+const reviewBackBtn = document.getElementById("reviewBackBtn");
+const verbsBackBtn = document.getElementById("verbsBackBtn");
+
+const searchWord = document.getElementById("searchWord");
+const wordsList = document.getElementById("wordsList");
+
+const levelsContainer = document.getElementById("levels");
+const questionArea = document.getElementById("questionArea");
+const nextQuestionBtn = document.getElementById("nextQuestionBtn");
+
+const reviewLevels = document.getElementById("reviewLevels");
+const reviewQuestionArea = document.getElementById("reviewQuestionArea");
+const reviewQuestionNumber = document.getElementById("reviewQuestionNumber");
+const reviewQuestionWord = document.getElementById("reviewQuestionWord");
+const reviewAnswer = document.getElementById("reviewAnswer");
+const checkReviewBtn = document.getElementById("checkReviewBtn");
+const reviewFeedback = document.getElementById("reviewFeedback");
+const reviewSoundArea = document.getElementById("reviewSoundArea");
+const nextReviewBtn = document.getElementById("nextReviewBtn");
+
+const verbSearch = document.getElementById("verbSearch");
+const verbsList = document.getElementById("verbsList");
+
+
+// ===================================
+// فتح وإغلاق الصفحات
+// ===================================
+
+function hideAllPages() {
+    dictionary.style.display = "none";
+    quiz.style.display = "none";
+    review.style.display = "none";
+    progress.style.display = "none";
+    verbsPage.style.display = "none";
+}
+
+function showHome() {
+    hideAllPages();
+    menu.style.display = "grid";
+    window.scrollTo(0, 0);
+}
+
+
+// ===================================
+// فتح قاموس الكلمات
+// ===================================
+
+dictionaryBtn.onclick = function () {
+    hideAllPages();
+    menu.style.display = "none";
+    dictionary.style.display = "block";
+
+    searchWord.value = "";
+    displayWords(words);
+
+    window.scrollTo(0, 0);
+};
+
+backBtn.onclick = function () {
+    dictionary.style.display = "none";
+    menu.style.display = "grid";
+    searchWord.value = "";
+    window.scrollTo(0, 0);
+};
+
+
+// ===================================
+// عرض الكلمات في القاموس
+// ===================================
+
+function displayWords(list) {
+    wordsList.innerHTML = "";
+
+    if (list.length === 0) {
+        wordsList.textContent = "لا توجد كلمات مطابقة.";
+        return;
+    }
+
+    list.forEach(function (word) {
+        const card = document.createElement("div");
+
+        card.style.cssText =
+            "background:white;padding:15px;margin:10px 0;" +
+            "border-radius:12px;border:1px solid #dce5ef;" +
+            "text-align:right;";
+
+        const number = document.createElement("span");
+        number.textContent = word.id;
+        number.style.cssText =
+            "background:#173b63;color:white;padding:6px 12px;" +
+            "border-radius:8px;margin-left:10px;font-weight:bold;";
+
+        const english = document.createElement("h3");
+        english.textContent = word.de;
+        english.style.color = "#173b63";
+
+        const arabic = document.createElement("p");
+        arabic.textContent = "المعنى: " + word.ar;
+
+        const plural = document.createElement("p");
+        plural.textContent = "الجمع / صيغة أخرى: " + (word.pl || "—");
+
+        const unit = document.createElement("small");
+        unit.textContent = "الوحدة: " + word.unit;
+
+        const content = document.createElement("div");
+        content.style.cssText =
+            "display:flex;justify-content:space-between;" +
+            "align-items:center;gap:10px;";
+
+        const info = document.createElement("div");
+        info.style.cssText = "flex:1;min-width:0;";
+
+        info.appendChild(number);
+        info.appendChild(english);
+        info.appendChild(arabic);
+        info.appendChild(plural);
+        info.appendChild(unit);
+
+        const speakBox = document.createElement("div");
+        speakBox.style.cssText =
+            "display:flex;flex-direction:column;" +
+            "gap:9px;align-items:center;";
+
+        const normalSpeakBtn = document.createElement("button");
+        normalSpeakBtn.textContent = "🔊";
+        normalSpeakBtn.title = "نطق عادي";
+        normalSpeakBtn.style.cssText =
+            "width:48px;height:48px;font-size:25px;" +
+            "border-radius:10px;cursor:pointer;";
+
+        normalSpeakBtn.onclick = function () {
+            speakWord(word.de, 1);
+        };
+
+        const slowSpeakBtn = document.createElement("button");
+        slowSpeakBtn.textContent = "🐢";
+        slowSpeakBtn.title = "نطق بطيء";
+        slowSpeakBtn.style.cssText =
+            "width:48px;height:48px;font-size:25px;" +
+            "border-radius:10px;cursor:pointer;";
+
+        slowSpeakBtn.onclick = function () {
+            speakWord(word.de, 0.4);
+        };
+
+        speakBox.appendChild(normalSpeakBtn);
+        speakBox.appendChild(slowSpeakBtn);
+
+        content.appendChild(info);
+        content.appendChild(speakBox);
+
+        card.appendChild(content);
+        wordsList.appendChild(card);
+    });
+}
+
+
+// ===================================
+// البحث عن كلمة
+// ===================================
+
+searchWord.addEventListener("input", function () {
+    const search = searchWord.value.trim().toLowerCase();
+
+    const results = words.filter(function (word) {
+        return String(word.de).toLowerCase().includes(search) ||
+            String(word.ar).includes(search) ||
+            String(word.pl || "").toLowerCase().includes(search);
+    });
+
+    displayWords(results);
+});
+
+
+// ===================================
+// خلط العناصر عشوائياً
+// ===================================
+
+function shuffleArray(array) {
+    const shuffled = [...array];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    return shuffled;
+}
+
+
+// ===================================
+// بيانات الاختبار
+// ===================================
+
+let currentQuestions = [];
+let currentQuestionIndex = 0;
+let correctAnswers = 0;
+let currentLevel = 0;
+
+
+// ===================================
+// إنشاء مستويات الاختبار
+// ===================================
+
+function createLevels() {
+    levelsContainer.innerHTML = "";
+
+    for (let i = 1; i <= totalLevels; i++) {
+        const levelBtn = document.createElement("button");
+
+        levelBtn.className = "levelBtn";
+        levelBtn.dataset.level = i;
+
+        if (i <= unlockedLevel) {
+            levelBtn.textContent = "المستوى " + i + " 🔓";
+        } else {
+            levelBtn.textContent = "المستوى " + i + " 🔒";
+            levelBtn.disabled = true;
+        }
+
+        levelsContainer.appendChild(levelBtn);
+    }
+}
+
+createLevels();
+
+
+// ===================================
+// فتح صفحة الاختبار
+// ===================================
+
+quizBtn.onclick = function () {
+    hideAllPages();
+    menu.style.display = "none";
+    quiz.style.display = "block";
+
+    levelsContainer.style.display = "block";
+    questionArea.style.display = "none";
+
+    createLevels();
+    window.scrollTo(0, 0);
+};
+
+
+// العودة للرئيسية من الاختبار
+
+quizBackBtn.onclick = function () {
+    quiz.style.display = "none";
+    menu.style.display = "grid";
+
+    levelsContainer.style.display = "block";
+    questionArea.style.display = "none";
+
+    currentQuestions = [];
+    currentQuestionIndex = 0;
+    correctAnswers = 0;
+    currentLevel = 0;
+
+    window.scrollTo(0, 0);
+};
+
+
+// ===================================
+// اختيار مستوى الاختبار
+// ===================================
+
+levelsContainer.addEventListener("click", function (event) {
+    const button = event.target.closest(".levelBtn");
+
+    if (!button || button.disabled) return;
+
+    currentLevel = Number(button.dataset.level);
+
+    const start = (currentLevel - 1) * QUESTIONS_PER_LEVEL;
+    const levelWords = words.slice(
+        start,
+        start + QUESTIONS_PER_LEVEL
+    );
+
+    currentQuestions = shuffleArray(levelWords);
+    currentQuestionIndex = 0;
+    correctAnswers = 0;
+
+    levelsContainer.style.display = "none";
+    questionArea.style.display = "block";
+
+    showQuestion();
+});
+
+
+// ===================================
+// عرض سؤال الاختبار
+// ===================================
+
+function showQuestion() {
+    const question = currentQuestions[currentQuestionIndex];
+
+    document.getElementById("questionNumber").textContent =
+        "السؤال " + (currentQuestionIndex + 1) +
+        " من " + currentQuestions.length;
+
+    const questionWord = document.getElementById("questionWord");
+    questionWord.innerHTML = "";
+
+    const englishText = document.createElement("span");
+    englishText.textContent = question.de;
+
+    const normalBtn = document.createElement("button");
+    normalBtn.className = "soundBtn normalSound";
+    normalBtn.textContent = "▶";
+    normalBtn.title = "نطق عادي";
+    normalBtn.onclick = function () {
+        speakWord(question.de, 1);
+    };
+
+    const slowBtn = document.createElement("button");
+    slowBtn.className = "soundBtn slowSound";
+    slowBtn.textContent = "🐢";
+    slowBtn.title = "نطق بطيء";
+    slowBtn.onclick = function () {
+        speakWord(question.de, 0.4);
+    };
+
+    questionWord.appendChild(englishText);
+    questionWord.appendChild(normalBtn);
+    questionWord.appendChild(slowBtn);
+
+    const answersContainer = document.getElementById("answers");
+    answersContainer.innerHTML = "";
+
+    document.getElementById("feedback").textContent = "";
+    nextQuestionBtn.style.display = "none";
+
+    const wrongAnswers = shuffleArray(
+        words.filter(function (word) {
+            return word.id !== question.id;
+        })
+    ).slice(0, 3);
+
+    const choices = shuffleArray([question, ...wrongAnswers]);
+
+    choices.forEach(function (choice) {
+        const answerBtn = document.createElement("button");
+
+        answerBtn.className = "answerBtn";
+        answerBtn.textContent = choice.ar;
+
+        answerBtn.onclick = function () {
+            checkAnswer(choice, question);
+        };
+
+        answersContainer.appendChild(answerBtn);
+    });
+}
+
+
+// ===================================
+// فحص إجابة الاختبار
+// ===================================
+
+function checkAnswer(choice, question) {
+    const feedback = document.getElementById("feedback");
+    const answerButtons = document.querySelectorAll(".answerBtn");
+
+    answerButtons.forEach(function (btn) {
+        btn.disabled = true;
+    });
+
+    if (choice.id === question.id) {
+        feedback.textContent = "✅ إجابتك صحيحة!";
+        feedback.style.color = "green";
+        correctAnswers++;
+    } else {
+        feedback.textContent =
+            "❌ إجابتك خطأ، الإجابة الصحيحة: " + question.ar;
+        feedback.style.color = "red";
+    }
+
+    nextQuestionBtn.style.display = "block";
+
+    nextQuestionBtn.textContent =
+        currentQuestionIndex === currentQuestions.length - 1
+            ? "عرض النتيجة"
+            : "السؤال التالي";
+}
+
+
+// ===================================
+// الانتقال للسؤال التالي
+// ===================================
+
+nextQuestionBtn.onclick = function () {
+    currentQuestionIndex++;
+
+    if (currentQuestionIndex < currentQuestions.length) {
+        showQuestion();
+    } else {
+        finishLevel();
+    }
+};
+
+
+// ===================================
+// نهاية مستوى الاختبار
+// ===================================
+
+function finishLevel() {
+    const totalQuestions = currentQuestions.length;
+    const passingScore = Math.ceil(totalQuestions * 0.8);
+    const passed = correctAnswers >= passingScore;
+
+    questionArea.style.display = "none";
+    levelsContainer.style.display = "block";
+
+    if (passed) {
+        const oldCompleted =
+            Number(localStorage.getItem(STORAGE.quizCompleted)) || 0;
+
+        if (currentLevel > oldCompleted) {
+            localStorage.setItem(STORAGE.quizCompleted, currentLevel);
+        }
+
+        if (currentLevel >= unlockedLevel &&
+            currentLevel < totalLevels) {
+
+            unlockedLevel = currentLevel + 1;
+
+            localStorage.setItem(
+                STORAGE.quizUnlocked,
+                unlockedLevel
+            );
+        }
+
+        alert(
+            "🎉 مبروك! نجحت في المستوى " + currentLevel +
+            "\nإجابات صحيحة: " + correctAnswers +
+            " من " + totalQuestions +
+            "\nتم فتح المستوى التالي!"
+        );
+    } else {
+        alert(
+            "حاول مرة أخرى!\n" +
+            "إجابات صحيحة: " + correctAnswers +
+            " من " + totalQuestions +
+            "\nتحتاج إلى " + passingScore +
+            " إجابات صحيحة للنجاح."
+        );
+    }
+
+    createLevels();
+}
+
+
+// ===================================
+// نظام مراجعة الكلمات
+// ===================================
+
+let reviewQuestions = [];
+let reviewQuestionIndex = 0;
+let reviewCorrectAnswers = 0;
+let reviewCurrentLevel = 0;
+
+
+// ===================================
+// إنشاء مستويات المراجعة
+// ===================================
+
+function createReviewLevels() {
+    reviewLevels.innerHTML = "";
+
+    for (let i = 1; i <= totalLevels; i++) {
+        const levelBtn = document.createElement("button");
+
+        levelBtn.className = "levelBtn";
+        levelBtn.dataset.level = i;
+
+        if (i <= reviewUnlockedLevel) {
+            levelBtn.textContent = "المستوى " + i + " 🔓";
+        } else {
+            levelBtn.textContent = "المستوى " + i + " 🔒";
+            levelBtn.disabled = true;
+        }
+
+        reviewLevels.appendChild(levelBtn);
+    }
+}
+
+createReviewLevels();
+
+
+// ===================================
+// فتح صفحة المراجعة
+// ===================================
+
+reviewBtn.onclick = function () {
+    hideAllPages();
+    menu.style.display = "none";
+    review.style.display = "block";
+
+    reviewLevels.style.display = "block";
+    reviewQuestionArea.style.display = "none";
+
+    createReviewLevels();
+    window.scrollTo(0, 0);
+};
+
+
+// العودة للرئيسية من المراجعة
+
+reviewBackBtn.onclick = function () {
+    review.style.display = "none";
+    menu.style.display = "grid";
+
+    reviewLevels.style.display = "block";
+    reviewQuestionArea.style.display = "none";
+
+    reviewQuestions = [];
+    reviewQuestionIndex = 0;
+    reviewCorrectAnswers = 0;
+    reviewCurrentLevel = 0;
+
+    window.scrollTo(0, 0);
+};
+
+
+// ===================================
+// اختيار مستوى المراجعة
+// ===================================
+
+reviewLevels.addEventListener("click", function (event) {
+    const button = event.target.closest(".levelBtn");
+
+    if (!button || button.disabled) return;
+
+    reviewCurrentLevel = Number(button.dataset.level);
+
+    const start = (reviewCurrentLevel - 1) * QUESTIONS_PER_LEVEL;
+
+    const levelWords = words.slice(
+        start,
+        start + QUESTIONS_PER_LEVEL
+    );
+
+    reviewQuestions = shuffleArray(levelWords);
+    reviewQuestionIndex = 0;
+    reviewCorrectAnswers = 0;
+
+    reviewLevels.style.display = "none";
+    reviewQuestionArea.style.display = "block";
+
+    showReviewQuestion();
+});
+
+
+// ===================================
+// عرض سؤال المراجعة
+// ===================================
+
+function showReviewQuestion() {
+    const question = reviewQuestions[reviewQuestionIndex];
+
+    reviewQuestionNumber.textContent =
+        "السؤال " + (reviewQuestionIndex + 1) +
+        " من " + reviewQuestions.length;
+
+    reviewQuestionWord.textContent = question.ar;
+
+    reviewAnswer.value = "";
+    reviewAnswer.disabled = false;
+
+    reviewFeedback.textContent = "";
+    reviewSoundArea.innerHTML = "";
+    reviewSoundArea.style.display = "none";
+
+    checkReviewBtn.style.display = "block";
+    checkReviewBtn.disabled = false;
+
+    nextReviewBtn.style.display = "none";
+
+    reviewAnswer.focus();
+}
+
+
+// ===================================
+// توحيد شكل الإجابة الإنجليزية
+// ===================================
+
+function normalizeEnglishAnswer(value) {
+    return String(value)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+}
+
+
+// استخراج الإجابات المقبولة
+
+function getAcceptedEnglishAnswers(word) {
+    return String(word.de)
+        .split("/")
+        .map(function (part) {
+            return normalizeEnglishAnswer(part);
+        })
+        .filter(Boolean);
+}
+
+
+// ===================================
+// إضافة أزرار النطق للمراجعة
+// ===================================
+
+function showReviewSound(word) {
+    reviewSoundArea.innerHTML = "";
+    reviewSoundArea.style.display = "block";
+
+    const normalBtn = document.createElement("button");
+    normalBtn.className = "soundBtn normalSound";
+    normalBtn.textContent = "▶";
+    normalBtn.title = "نطق عادي";
+    normalBtn.onclick = function () {
+        speakWord(word.de, 1);
+    };
+
+    const slowBtn = document.createElement("button");
+    slowBtn.className = "soundBtn slowSound";
+    slowBtn.textContent = "🐢";
+    slowBtn.title = "نطق بطيء";
+    slowBtn.onclick = function () {
+        speakWord(word.de, 0.4);
+    };
+
+    reviewSoundArea.appendChild(normalBtn);
+    reviewSoundArea.appendChild(slowBtn);
+}
+
+
+// ===================================
+// التحقق من إجابة المراجعة
+// ===================================
+
+function checkReviewAnswer() {
+    if (checkReviewBtn.disabled) return;
+
+    const question = reviewQuestions[reviewQuestionIndex];
+    const userAnswer = normalizeEnglishAnswer(reviewAnswer.value);
+
+    if (!userAnswer) {
+        reviewFeedback.textContent = "اكتب الإجابة أولاً.";
+        reviewFeedback.style.color = "#b45309";
+        reviewAnswer.focus();
+        return;
+    }
+
+    const acceptedAnswers = getAcceptedEnglishAnswers(question);
+    const isCorrect = acceptedAnswers.includes(userAnswer);
+
+    reviewAnswer.disabled = true;
+    checkReviewBtn.disabled = true;
+    checkReviewBtn.style.display = "none";
+
+    if (isCorrect) {
+        reviewFeedback.textContent = "✅ إجابة صحيحة! أحسنت.";
+        reviewFeedback.style.color = "green";
+        reviewCorrectAnswers++;
+    } else {
+        reviewFeedback.textContent =
+            "❌ الإجابة غير صحيحة.\nالإجابة الصحيحة: " + question.de;
+
+        reviewFeedback.style.color = "red";
+        reviewFeedback.style.whiteSpace = "pre-line";
+    }
+
+    showReviewSound(question);
+
+    nextReviewBtn.textContent =
+        reviewQuestionIndex === reviewQuestions.length - 1
+            ? "عرض نتيجة المستوى"
+            : "السؤال التالي";
+
+    nextReviewBtn.style.display = "block";
+}
+
+checkReviewBtn.onclick = checkReviewAnswer;
+
+
+// التحقق بزر Enter
+
+reviewAnswer.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && !checkReviewBtn.disabled) {
+        checkReviewAnswer();
+    }
+});
+
+
+// ===================================
+// الانتقال للسؤال التالي في المراجعة
+// ===================================
+
+nextReviewBtn.onclick = function () {
+    reviewQuestionIndex++;
+
+    if (reviewQuestionIndex < reviewQuestions.length) {
+        showReviewQuestion();
+    } else {
+        finishReviewLevel();
+    }
+};
+
+
+// ===================================
+// نهاية مستوى المراجعة
+// ===================================
+
+function finishReviewLevel() {
+    const totalQuestions = reviewQuestions.length;
+    const passingScore = Math.ceil(totalQuestions * 0.8);
+    const passed = reviewCorrectAnswers >= passingScore;
+
+    reviewQuestionArea.style.display = "none";
+    reviewLevels.style.display = "block";
+
+    if (passed) {
+        const oldCompleted =
+            Number(localStorage.getItem(STORAGE.reviewCompleted)) || 0;
+
+        if (reviewCurrentLevel > oldCompleted) {
+            localStorage.setItem(
+                STORAGE.reviewCompleted,
+                reviewCurrentLevel
+            );
+        }
+
+        if (reviewCurrentLevel >= reviewUnlockedLevel &&
+            reviewCurrentLevel < totalLevels) {
+
+            reviewUnlockedLevel = reviewCurrentLevel + 1;
+
+            localStorage.setItem(
+                STORAGE.reviewUnlocked,
+                reviewUnlockedLevel
+            );
+        }
+
+        alert(
+            "🎉 مبروك! اجتزت مستوى المراجعة " + reviewCurrentLevel +
+            "\nإجابات صحيحة: " + reviewCorrectAnswers +
+            " من " + totalQuestions +
+            "\nتم فتح المستوى التالي."
+        );
+    } else {
+        alert(
+            "حاول مرة أخرى.\n" +
+            "إجابات صحيحة: " + reviewCorrectAnswers +
+            " من " + totalQuestions +
+            "\nتحتاج إلى " + passingScore +
+            " إجابات صحيحة للنجاح."
+        );
+    }
+
+    createReviewLevels();
+}
+
+
+// ===================================
+// صفحة مستوى التقدم
+// ===================================
+
+function updateProgressPage() {
+    const quizCompleted = Math.max(
+        Number(localStorage.getItem(STORAGE.quizCompleted)) || 0,
+        Math.max(0, unlockedLevel - 1)
+    );
+
+    const reviewCompleted = Math.max(
+        Number(localStorage.getItem(STORAGE.reviewCompleted)) || 0,
+        Math.max(0, reviewUnlockedLevel - 1)
+    );
+
+    const quizPercent = Math.round(
+        (quizCompleted / totalLevels) * 100
+    );
+
+    const reviewPercent = Math.round(
+        (reviewCompleted / totalLevels) * 100
+    );
+
+    document.getElementById("quizProgressText").textContent =
+        "اجتزت " + quizCompleted + " من " + totalLevels +
+        " مستوى — المستوى المفتوح حاليًا: " + unlockedLevel;
+
+    document.getElementById("reviewProgressText").textContent =
+        "اجتزت " + reviewCompleted + " من " + totalLevels +
+        " مستوى — المستوى المفتوح حاليًا: " + reviewUnlockedLevel;
+
+    document.getElementById("quizProgressBar").style.width =
+        quizPercent + "%";
+
+    document.getElementById("reviewProgressBar").style.width =
+        reviewPercent + "%";
+}
+
+
+progressBtn.onclick = function () {
+    hideAllPages();
+    menu.style.display = "none";
+    progress.style.display = "block";
+
+    updateProgressPage();
+    window.scrollTo(0, 0);
+};
+
+
+progressBackBtn.onclick = function () {
+    progress.style.display = "none";
+    menu.style.display = "grid";
+    window.scrollTo(0, 0);
+};
+
+
+// ===================================
+// صفحة تصريف الأفعال الإنجليزية
+// ===================================
+
+// ترتيب التصريفات في ملف verbs.js:
+// I - You - He/She/It - We - You - They
+
+const pronouns = [
+    "I",
+    "You",
+    "He / She / It",
+    "We",
+    "You",
+    "They"
+];
+
+
+// ===================================
+// إنشاء بطاقة الفعل
+// ===================================
+
+function createVerbCard(verb) {
+    const card = document.createElement("div");
+
+    card.style.cssText =
+        "background:white;padding:15px;margin:12px 0;" +
+        "border-radius:12px;border:1px solid #dce5ef;" +
+        "text-align:right;";
+
+    const title = document.createElement("h3");
+    title.textContent = verb.de;
+    title.style.color = "#173b63";
+
+    const meaning = document.createElement("p");
+    meaning.textContent = "المعنى: " + verb.ar;
+
+    const normalBtn = document.createElement("button");
+    normalBtn.textContent = "🔊 نطق الفعل";
+    normalBtn.onclick = function () {
+        speakWord(verb.de, 1);
+    };
+
+    const slowBtn = document.createElement("button");
+    slowBtn.textContent = "🐢 نطق بطيء";
+    slowBtn.onclick = function () {
+        speakWord(verb.de, 0.4);
+    };
+
+    const heading = document.createElement("h4");
+    heading.textContent = "التصريف في زمن المضارع البسيط Present Simple";
+
+    const table = document.createElement("table");
+    table.style.cssText =
+        "width:100%;border-collapse:collapse;margin-top:10px;";
+
+    pronouns.forEach(function (pronoun, index) {
+        const row = document.createElement("tr");
+
+        const pronounCell = document.createElement("td");
+        pronounCell.textContent = pronoun;
+
+        const formCell = document.createElement("td");
+        formCell.textContent = verb.forms[index];
+
+        pronounCell.style.cssText =
+            "padding:9px;border:1px solid #dce5ef;font-weight:bold;";
+
+        formCell.style.cssText =
+            "padding:9px;border:1px solid #dce5ef;color:#173b63;";
+
+        const speakCell = document.createElement("td");
+        speakCell.style.cssText =
+            "padding:5px;border:1px solid #dce5ef;";
+
+        const soundBtn = document.createElement("button");
+        soundBtn.textContent = "🔊";
+        soundBtn.title = "نطق التصريف فقط";
+        soundBtn.onclick = function () {
+            speakWord(verb.forms[index], 1);
+        };
+
+        const slowSoundBtn = document.createElement("button");
+        slowSoundBtn.textContent = "🐢";
+        slowSoundBtn.title = "نطق التصريف ببطء فقط";
+        slowSoundBtn.onclick = function () {
+            speakWord(verb.forms[index], 0.4);
+        };
+
+        speakCell.appendChild(soundBtn);
+        speakCell.appendChild(slowSoundBtn);
+
+        row.appendChild(pronounCell);
+        row.appendChild(formCell);
+        row.appendChild(speakCell);
+
+        table.appendChild(row);
+    });
+
+    card.appendChild(title);
+    card.appendChild(meaning);
+    card.appendChild(normalBtn);
+    card.appendChild(slowBtn);
+    card.appendChild(heading);
+    card.appendChild(table);
+
+    return card;
+}
+
+
+// ===================================
+// عرض الأفعال
+// ===================================
+
+function displayVerbs(list) {
+    verbsList.innerHTML = "";
+
+    if (list.length === 0) {
+        verbsList.textContent = "لا توجد أفعال مطابقة.";
+        return;
+    }
+
+    list.forEach(function (verb) {
+        verbsList.appendChild(createVerbCard(verb));
+    });
+}
+
+
+// ===================================
+// فتح صفحة تصريف الأفعال
+// ===================================
+
+verbsBtn.onclick = function () {
+    hideAllPages();
+    menu.style.display = "none";
+    verbsPage.style.display = "block";
+
+    verbSearch.value = "";
+    displayVerbs(verbs);
+
+    window.scrollTo(0, 0);
+};
+
+
+// العودة للرئيسية من التصريفات
+
+verbsBackBtn.onclick = function () {
+    verbsPage.style.display = "none";
+    menu.style.display = "grid";
+    verbSearch.value = "";
+
+    window.scrollTo(0, 0);
+};
+
+
+// ===================================
+// البحث عن فعل
+// ===================================
+
+verbSearch.addEventListener("input", function () {
+    const search = verbSearch.value.trim().toLowerCase();
+
+    const results = verbs.filter(function (verb) {
+        return verb.de.toLowerCase().includes(search) ||
+            verb.ar.includes(search) ||
+            verb.forms.some(function (form) {
+                return form.toLowerCase().includes(search);
+            });
+    });
+
+    displayVerbs(results);
+});
+
+
+// ===================================
+// زر الرجوع لأعلى الصفحة
+// ===================================
+
+const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+window.addEventListener("scroll", function () {
+    scrollTopBtn.style.display =
+        document.documentElement.scrollTop > 300 ? "block" : "none";
+});
+
+scrollTopBtn.onclick = function () {
+    window.scrollTo(0, 0);
+};
+
+
+// ===================================
+// التحكم في زر الرجوع الخاص بالموبايل
+// ===================================
+
+history.replaceState({ appHome: true }, "", location.href);
+
+
+// تسجيل فتح الصفحات الداخلية
+
+[
+    dictionaryBtn,
+    quizBtn,
+    reviewBtn,
+    progressBtn,
+    verbsBtn
+].forEach(function (btn) {
+    btn.addEventListener("click", function () {
+        history.pushState({ appPage: true }, "", location.href);
+    });
+});
+
+
+// التعامل مع سهم الرجوع في الموبايل
+
+window.addEventListener("popstate", function () {
+
+    // الرجوع من القاموس
+    if (dictionary.style.display !== "none") {
+        backBtn.click();
+        return;
+    }
+
+    // الرجوع من تصريف الأفعال
+    if (verbsPage.style.display !== "none") {
+        verbsBackBtn.click();
+        return;
+    }
+
+    // الرجوع من مستوى التقدم
+    if (progress.style.display !== "none") {
+        progressBackBtn.click();
+        return;
+    }
+
+    // الرجوع من الاختبار
+    if (quiz.style.display !== "none") {
+
+        if (questionArea.style.display !== "none") {
+            questionArea.style.display = "none";
+            levelsContainer.style.display = "block";
+
+            currentQuestions = [];
+            currentQuestionIndex = 0;
+            correctAnswers = 0;
+
+            history.pushState({ appPage: true }, "", location.href);
+        } else {
+            quizBackBtn.click();
+        }
+
+        return;
+    }
+
+    // الرجوع من المراجعة
+    if (review.style.display !== "none") {
+
+        if (reviewQuestionArea.style.display !== "none") {
+            reviewQuestionArea.style.display = "none";
+            reviewLevels.style.display = "block";
+
+            reviewQuestions = [];
+            reviewQuestionIndex = 0;
+            reviewCorrectAnswers = 0;
+
+            history.pushState({ appPage: true }, "", location.href);
+        } else {
+            reviewBackBtn.click();
+        }
+    }
+});
