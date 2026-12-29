@@ -84,7 +84,7 @@ window.PORTFOLIO_DATA = {
         image: "images/manager.png",
         icon: "📋",
         tags: ["Python", "Tkinter", "Task Management"],
-        url: "https://mahmoudosman999999-maker.github.io/smart-apps/",
+        url: "https://mahmoudaldory.github.io/MahmoudGames-Downloads/releases/tag/v1.0.0",
         status: "ready"
       },
       {
