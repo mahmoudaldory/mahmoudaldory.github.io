@@ -84,7 +84,7 @@ window.PORTFOLIO_DATA = {
         image: "images/manager.png",
         icon: "📋",
         tags: ["Python", "Tkinter", "Task Management"],
-        url: "https://mahmoudaldory.github.io/MahmoudGames-Downloads/releases/tag/v1.0.0",
+        url: "https://github.com/mahmoudaldory/MahmoudGames-Downloads/releases/download/v1.0.0/MahmoudTaskManager.rar",
         status: "ready"
       },
       {
