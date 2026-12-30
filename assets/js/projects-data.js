@@ -58,7 +58,7 @@ window.PORTFOLIO_DATA = {
         image: "images/remover.png",
         icon: "🖼️",
         tags: ["Python", "Image Editing", "Object Removal"],
-        url: "https://mahmoudosman999999-maker.github.io/smart-apps/",
+        url: "https://github.com/mahmoudaldory/MahmoudGames-Downloads/releases/download/object-remover-v1.0.0/MahmoudObjectRemover.rar",
         status: "ready"
       },
       {
@@ -71,7 +71,7 @@ window.PORTFOLIO_DATA = {
         image: "images/ico_converter.png",
         icon: "🖼️",
         tags: ["Python", "Image Conversion", "ICO"],
-        url: "https://mahmoudosman999999-maker.github.io/smart-apps/",
+        url: "https://github.com/mahmoudaldory/MahmoudGames-Downloads/releases/download/ico-v1.0.0/MahmoudIcoConverter.rar",
         status: "ready"
       },
       {
@@ -84,7 +84,7 @@ window.PORTFOLIO_DATA = {
         image: "images/manager.png",
         icon: "📋",
         tags: ["Python", "Tkinter", "Task Management"],
-        url: "https://mahmoudosman999999-maker.github.io/smart-apps/",
+        url: "https://github.com/mahmoudaldory/MahmoudGames-Downloads/releases/download/v1.0.0/MahmoudTaskManager.rar",
         status: "ready"
       },
       {
@@ -97,7 +97,7 @@ window.PORTFOLIO_DATA = {
         image: "images/farm.png",
         icon: "🌱",
         tags: ["Python", "Automation", "Farm Management"],
-        url: "https://mahmoudosman999999-maker.github.io/smart-apps/",
+        url: "https://github.com/mahmoudaldory/MahmoudGames-Downloads/releases/download/farm-v1.0.0/MahmoudFarmController.rar",
         status: "ready"
       },
       {
@@ -110,7 +110,7 @@ window.PORTFOLIO_DATA = {
         image: "images/cleaner.png",
         icon: "🧹",
         tags: ["Python", "Windows", "System Maintenance"],
-        url: "https://mahmoudosman999999-maker.github.io/smart-apps/",
+        url: "https://github.com/mahmoudaldory/MahmoudGames-Downloads/releases/download/cleaner-v1.0.0/MahmoudWinCleaner.rar",
         status: "ready"
       },
       {
@@ -123,7 +123,7 @@ window.PORTFOLIO_DATA = {
         image: "images/monitor.png",
         icon: "📊",
         tags: ["Python", "Windows", "Process Monitor", "Performance"],
-        url: "https://mahmoudosman999999-maker.github.io/smart-apps/",
+        url: "https://github.com/mahmoudaldory/MahmoudGames-Downloads/releases/download/monitor-v1.0.0/MahmoudBgMonitor.rar",
         status: "ready"
       },
       {
@@ -136,7 +136,7 @@ window.PORTFOLIO_DATA = {
         image: "images/links.png",
         icon: "🔗",
         tags: ["Python", "Automation", "Links"],
-        url: "https://mahmoudosman999999-maker.github.io/smart-apps/",
+        url: "https://github.com/mahmoudaldory/MahmoudGames-Downloads/releases/download/links-v1.0.0/MahmoudLinksOpener.rar",
         status: "ready"
       },
       {
@@ -149,7 +149,20 @@ window.PORTFOLIO_DATA = {
         image: "images/cropper.png",
         icon: "✂️",
         tags: ["Python", "Image Editing", "Image Cropping"],
-        url: "https://mahmoudosman999999-maker.github.io/smart-apps/",
+        url: "https://github.com/mahmoudaldory/MahmoudGames-Downloads/releases/download/cropper-v1.0.0/MahmoudImageCropper.rar",
+        status: "ready"
+      },
+      {
+        id: "background-remover",
+        category: "desktop",
+        titleAr: "Background_Remover",
+        titleEn: "Background_Remover",
+        descAr: "برنامج لإزالة خلفيات الصور وإنشاء صور بخلفية شفافة.",
+        descEn: "A desktop tool for removing image backgrounds and creating transparent images.",
+        image: "images/background-remover.png",
+        icon: "🖼️",
+        tags: ["Python", "Image Editing", "Background Removal"],
+        url: "https://github.com/mahmoudaldory/MahmoudGames-Downloads/releases/download/Background_Removerv1.0.0/Mahmoud_Background_Remover.rar",
         status: "ready"
       },
       {
